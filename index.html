@@ -300,7 +300,8 @@
     <p class="section-lead">Pick a starting scenario, then change anything: your limit, spending, closing date, 0% intro offer, and what you do each month. The dashed line always shows the same spending paid in full on time, so you can see exactly what each choice costs.</p>
 
     <div class="presets" role="group" aria-label="Scenario presets">
-      <button type="button" class="preset active" data-preset="steady">Steady builder</button>
+      <button type="button" class="preset active" data-preset="mine">My card</button>
+      <button type="button" class="preset" data-preset="steady">Steady builder</button>
       <button type="button" class="preset" data-preset="myth">The balance-carrying myth</button>
       <button type="button" class="preset" data-preset="introSmart">0% intro, done right</button>
       <button type="button" class="preset" data-preset="introTrap">0% intro trap</button>
@@ -311,7 +312,11 @@
 
     <div class="sim-grid">
       <aside class="sim-controls card">
-        <h3>Your card</h3>
+        <div class="save-row">
+          <h3>Your card</h3>
+          <button type="button" class="link-btn" id="resetDefaults">Reset to defaults</button>
+        </div>
+        <p class="save-status" id="saveStatus" aria-live="polite">Your limit, spending, APR, and intro months are remembered on this browser.</p>
         <div class="field">
           <label for="sLimit">Credit limit</label>
           <div class="money-input"><span>$</span><input id="sLimit" type="number" min="200" max="20000" step="100" value="1000"></div>
@@ -327,7 +332,7 @@
         </div>
         <div class="field">
           <label for="sApr">Regular APR <span class="pill" id="sAprOut">24.99%</span></label>
-          <input id="sApr" type="range" min="10" max="34.99" step="0.5" value="24.99">
+          <input id="sApr" type="range" min="10" max="34.99" step="0.01" value="24.99">
         </div>
 
         <h3 class="mt">0% intro offer</h3>

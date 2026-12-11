@@ -12,9 +12,46 @@
   };
   const css = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
 
+  /* ---------------- Sticky "My card" settings ---------------- */
+  const STORE_KEY = 'firstCardBlueprint.myCard.v1';
+  const STICKY = ['limit', 'spend', 'apr', 'intro'];
+  const DEFAULTS = { limit: 1000, spend: 80, apr: 24.99, intro: 0 };
+  const LIMITS = { limit: [200, 20000], spend: [0, 20000], apr: [10, 34.99], intro: [0, 15] };
+  const store = (() => {
+    try {
+      const t = '__fcb_test__';
+      window.localStorage.setItem(t, '1');
+      window.localStorage.removeItem(t);
+      return window.localStorage;
+    } catch (e) { return null; }
+  })();
+  const persistAvailable = !!store;
+  function loadSaved() {
+    const out = { ...DEFAULTS };
+    if (!store) return out;
+    try {
+      const raw = JSON.parse(store.getItem(STORE_KEY) || '{}');
+      STICKY.forEach((k) => {
+        const v = Number(raw[k]);
+        if (raw[k] !== undefined && Number.isFinite(v)) out[k] = Math.min(LIMITS[k][1], Math.max(LIMITS[k][0], v));
+      });
+    } catch (e) { /* ignore corrupt data */ }
+    return out;
+  }
+  let saved = loadSaved();
+  const hasSaved = () => STICKY.some((k) => saved[k] !== DEFAULTS[k]);
+  function persist() {
+    if (!store) return;
+    try {
+      if (hasSaved()) store.setItem(STORE_KEY, JSON.stringify(saved));
+      else store.removeItem(STORE_KEY);
+    } catch (e) { /* quota or blocked */ }
+  }
+
   /* ---------------- Utilization mini tool ---------------- */
   function initUtil() {
     const lim = $('utilLimit'), bal = $('utilBal');
+    lim.value = saved.limit;
     const update = () => {
       const L = Math.max(100, Number(lim.value) || 100);
       bal.max = L;
@@ -306,9 +343,20 @@
     Object.entries(ctrl).forEach(([k, el]) => el.addEventListener('input', () => {
       const v = Number(el.value);
       cfg[k] = isNaN(v) ? 0 : v;
+      if (STICKY.includes(k) && el.value !== '' && Number.isFinite(v)) {
+        saved[k] = Math.min(LIMITS[k][1], Math.max(LIMITS[k][0], v));
+        persist();
+        updateSaveStatus(true);
+      }
       clearPresetActive();
       run();
     }));
+    $('resetDefaults').addEventListener('click', () => {
+      saved = { ...DEFAULTS };
+      persist();
+      applyPreset('mine');
+      updateSaveStatus(false, 'Back to the starting defaults. Your saved numbers were cleared.');
+    });
     document.querySelectorAll('[data-intro]').forEach((b) => b.addEventListener('click', () => {
       cfg.introType = b.dataset.intro;
       syncIntroType();
@@ -330,8 +378,34 @@
     });
   }
 
+  function updateSaveStatus(justSaved, msg) {
+    const el = $('saveStatus');
+    if (!persistAvailable) {
+      el.className = 'save-status';
+      el.textContent = "This browser is blocking saved settings here, so your numbers will reset when you leave. They'll be remembered on the published site or in a normal browser tab.";
+      return;
+    }
+    if (msg) { el.className = 'save-status'; el.textContent = msg; return; }
+    if (justSaved) {
+      el.className = 'save-status saved';
+      el.textContent = `Saved on this browser: ${money(saved.limit)} limit, ${money(saved.spend)}/month, ${saved.apr.toFixed(2)}% APR, ${saved.intro ? saved.intro + '-month' : 'no'} 0% intro.`;
+    } else if (hasSaved()) {
+      el.className = 'save-status saved';
+      el.textContent = `Welcome back. Loaded your saved numbers: ${money(saved.limit)} limit, ${money(saved.spend)}/month, ${saved.apr.toFixed(2)}% APR, ${saved.intro ? saved.intro + '-month' : 'no'} 0% intro.`;
+    } else {
+      el.className = 'save-status';
+      el.textContent = 'Your limit, spending, APR, and intro months are remembered on this browser.';
+    }
+  }
+
   function applyPreset(key) {
-    const p = PRESETS[key]; if (!p) return;
+    const p = key === 'mine'
+      ? { desc: hasSaved()
+          ? 'Your saved card numbers, paid in full every month. Change anything below to see what happens.'
+          : 'Your card, paid in full every month. Change your limit, spending, APR, or intro months and this browser will remember them next time.',
+          cfg: { ...PRESETS.steady.cfg, ...saved }, b: Array(12).fill('full') }
+      : PRESETS[key];
+    if (!p) return;
     cfg = { ...p.cfg }; behaviors = [...p.b];
     Object.entries(ctrl).forEach(([k, el]) => { el.value = cfg[k]; });
     syncIntroType();
@@ -510,6 +584,7 @@
   initUtil();
   initTimeline();
   buildStatic();
-  if (window.Chart) applyPreset('steady');
-  else window.addEventListener('load', () => applyPreset('steady'));
+  const start = () => { applyPreset('mine'); updateSaveStatus(false); };
+  if (window.Chart) start();
+  else window.addEventListener('load', start);
 })();
