@@ -1,6 +1,6 @@
 # First Card Blueprint
 
-A plain-language credit-building guide for first-time cardholders. It covers payment history, the 30% and 10% utilization thresholds, statement balance vs. current balance timing, 0% intro APR offers, and the myth that carrying a balance helps your score. It also includes a 12-month FICO score simulator.
+A plain-language credit-building guide for first-time cardholders. Young people often get excited about a credit card but don't fully understand how it works. I built this to help explain and to be able to hand it to somebody so they can actually run the numbers. It covers payment history, the 30% and 10% utilization thresholds, statement balance vs. current balance timing, 0% intro APR offers, and the myth that carrying a balance helps your score. It also includes a 12-month FICO score simulator. Exactly how FICO scores are calculated isn't public information - this calculator is based on what the CFPB and FICO have published publicly. 
 
 Live: https://first-card-blueprint.vercel.app
 
