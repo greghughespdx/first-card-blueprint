@@ -1,0 +1,492 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>First Card Blueprint — Build Credit Without Carrying Debt</title>
+<meta name="description" content="A plain-language credit-building blueprint for first-time cardholders, with a 12-month credit score simulator.">
+<link rel="preconnect" href="https://api.fontshare.com">
+<link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@700,800&f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a href="#top" class="brand">First Card Blueprint</a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#why">Why</a>
+      <a href="#payments">Pay on time</a>
+      <a href="#utilization">30% &amp; 10%</a>
+      <a href="#timing">Timing</a>
+      <a href="#intro-apr">0% intro</a>
+      <a href="#myths">Myths</a>
+      <a href="#simulator" class="nav-cta">Simulator</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">For your very first credit card</p>
+      <h1>Build great credit without ever paying a cent of interest.</h1>
+      <p class="lead">Your credit score is a record of how you handle borrowed money. You can build a strong one by using your card a little, paying it off every month, and never being late. You do not need to carry debt. Ever.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#simulator">Try the 12-month simulator</a>
+        <a class="btn btn-ghost" href="#rules">Read the 3 golden rules</a>
+      </div>
+    </div>
+    <ol class="golden" id="rules" aria-label="Three golden rules">
+      <li><span class="num">1</span><div><strong>Never miss a due date.</strong><p>Turn on autopay for at least the minimum the day you get the card.</p></div></li>
+      <li><span class="num">2</span><div><strong>Keep the statement balance small.</strong><p>Under 30% of your limit is good. Under 10% is great.</p></div></li>
+      <li><span class="num">3</span><div><strong>Pay the full statement balance.</strong><p>That is how you avoid interest. Carrying a balance does not raise your score.</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<!-- WHY -->
+<section id="why" class="section">
+  <div class="wrap">
+    <p class="eyebrow">Why this matters</p>
+    <h2>Good credit is cheap money and open doors later</h2>
+    <p class="section-lead">Your credit score helps decide whether you get approved for loans and cards, and <a href="https://www.consumerfinance.gov/archive/blog/credit-score-myths-might-be-holding-you-back-improving-your-credit/">the interest rate you'll pay</a>. The habits you set in your first year follow you for years, so it pays to start right.</p>
+
+    <div class="cards-3">
+      <article class="card">
+        <h3>Lower rates on big things</h3>
+        <p>A car loan, a first apartment, eventually a mortgage. A higher score usually means a lower interest rate, which can save thousands over the life of a loan.</p>
+      </article>
+      <article class="card">
+        <h3>Fewer hoops to jump</h3>
+        <p>Landlords, phone carriers, and utilities often check credit. Good credit can mean smaller deposits and faster approvals.</p>
+      </article>
+      <article class="card">
+        <h3>Time is the ingredient</h3>
+        <p>You cannot rush credit history. Starting early with clean habits means your record gets older and stronger while you sleep.</p>
+      </article>
+    </div>
+
+    <div class="factor-block">
+      <div class="factor-text">
+        <h3>What goes into a FICO score</h3>
+        <p>FICO groups your credit report into five buckets. <a href="https://www.myfico.com/credit-education/whats-in-your-credit-score">According to myFICO</a>, they are payment history (35%), amounts owed (30%), length of credit history (15%), new credit (10%), and credit mix (10%).</p>
+        <p>Notice the top two. Paying on time and keeping balances low make up about two-thirds of the score, and both are fully in your control from day one.</p>
+        <p class="note">A brand-new card won't give you a FICO score right away. <a href="https://www.myfico.com/credit-education/faq/scores/fico-score-requirements">FICO needs</a> at least one account open for six months or more that has been reported in the last six months.</p>
+      </div>
+      <div class="factor-chart">
+        <ul class="factor-bars" aria-label="FICO score factor weights">
+          <li><span class="fb-label">Payment history</span><span class="fb-track"><span class="fb-fill" style="--w:35%;--c:var(--c-green)"></span></span><span class="fb-val">35%</span></li>
+          <li><span class="fb-label">Amounts owed</span><span class="fb-track"><span class="fb-fill" style="--w:30%;--c:var(--c-blue)"></span></span><span class="fb-val">30%</span></li>
+          <li><span class="fb-label">Length of history</span><span class="fb-track"><span class="fb-fill" style="--w:15%;--c:var(--c-gold)"></span></span><span class="fb-val">15%</span></li>
+          <li><span class="fb-label">New credit</span><span class="fb-track"><span class="fb-fill" style="--w:10%;--c:var(--c-muted)"></span></span><span class="fb-val">10%</span></li>
+          <li><span class="fb-label">Credit mix</span><span class="fb-track"><span class="fb-fill" style="--w:10%;--c:var(--c-muted)"></span></span><span class="fb-val">10%</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PAYMENT HISTORY -->
+<section id="payments" class="section alt">
+  <div class="wrap">
+    <p class="eyebrow">Habit 1 · Payment history</p>
+    <h2>On time, every time. This is the big one.</h2>
+    <p class="section-lead"><a href="https://www.myfico.com/credit-education/whats-in-your-credit-score">myFICO calls payment history</a> the strongest predictor of whether you'll repay what you owe. One slip can undo a year of good work.</p>
+
+    <div class="cards-2">
+      <article class="card">
+        <h3>How "late" actually works</h3>
+        <ul class="ticks">
+          <li><strong>1–29 days late:</strong> you'll likely get a late fee, but card issuers <a href="https://www.experian.com/blogs/ask-experian/can-one-30-day-late-payment-hurt-your-credit-score/">generally only report a late payment</a> to the credit bureaus once it's 30 days past due.</li>
+          <li><strong>30+ days late:</strong> it lands on your credit report and <a href="https://www.experian.com/blogs/ask-experian/can-one-30-day-late-payment-hurt-your-credit-score/">stays for seven years</a>.</li>
+          <li><strong>Even a short delay costs you:</strong> a payment made before the 30-day mark can still bring <a href="https://www.capitalone.com/learn-grow/money-management/remove-late-payments-from-credit-report/?v=1706745600072">late fees, higher interest rates, and the loss of a promotional APR</a>.</li>
+        </ul>
+      </article>
+      <article class="card">
+        <h3>Set it up so you can't forget</h3>
+        <ol class="steps">
+          <li>Turn on <strong>autopay for the full statement balance</strong>. If that feels risky at first, set it to the minimum as a safety net and pay the rest by hand.</li>
+          <li>Add a phone reminder <strong>5 days before the due date</strong>.</li>
+          <li>Keep a small buffer in checking so autopay never bounces.</li>
+          <li>Ask the issuer to move your due date to a few days after payday if that helps.</li>
+        </ol>
+        <p class="note">The minimum payment protects your record. The full payment protects your wallet. Aim for both.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- UTILIZATION -->
+<section id="utilization" class="section">
+  <div class="wrap">
+    <p class="eyebrow">Habit 2 · Credit utilization</p>
+    <h2>The 30% line and the 10% line</h2>
+    <p class="section-lead">Utilization is your reported balance divided by your credit limit. A $1,000 limit with a $250 balance is 25% utilization. The <a href="https://www.consumerfinance.gov/archive/blog/credit-score-myths-might-be-holding-you-back-improving-your-credit/">CFPB suggests staying under 30%</a>. <a href="https://www.vantagescore.com/did-you-know-the-optimal-credit-card-utilization-percentage-is/">VantageScore notes</a> that people with the highest scores tend to stay under 10%, and <a href="https://www.myfico.com/credit-education-static/doc/education/Understanding_FICO_Scores_5181BK.pdf">FICO's "high achievers"</a> average under 7%.</p>
+
+    <div class="util-tool card">
+      <div class="util-input">
+        <label for="utilLimit">Your credit limit</label>
+        <div class="money-input"><span>$</span><input id="utilLimit" type="number" min="100" step="100" value="1000" inputmode="numeric"></div>
+        <label for="utilBal" class="mt">Balance on your statement</label>
+        <input id="utilBal" type="range" min="0" max="1000" step="10" value="80">
+        <p class="util-readout"><span id="utilBalOut">$80</span> is <strong id="utilPctOut">8%</strong> of your limit</p>
+        <p id="utilVerdict" class="verdict good">Great zone. This is where top scores live.</p>
+      </div>
+      <div class="util-visual">
+        <div class="zone-bar" aria-hidden="true">
+          <span class="z z-great" style="width:10%"></span>
+          <span class="z z-good" style="width:20%"></span>
+          <span class="z z-meh" style="width:20%"></span>
+          <span class="z z-bad" style="width:50%"></span>
+          <span class="marker" id="utilMarker" style="left:8%"></span>
+        </div>
+        <div class="zone-legend">
+          <div><span class="dot z-great"></span>Under 10% · <strong id="u10">$100</strong></div>
+          <div><span class="dot z-good"></span>10–29% · up to <strong id="u30">$299</strong></div>
+          <div><span class="dot z-meh"></span>30–49% · score starts to slip</div>
+          <div><span class="dot z-bad"></span>50%+ · noticeable drag</div>
+        </div>
+        <p class="note">Good news: in most FICO versions used today, utilization has no long memory. Pay it down and your score can recover as soon as the lower balance is reported. Newer "trended data" models like FICO 10T look at <a href="https://www.myfico.com/credit-education-static/doc/education/Understanding_FICO_Scores_5181BK.pdf">your balances and payments over recent statements</a>, which is one more reason to keep good habits steady.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TIMING -->
+<section id="timing" class="section alt">
+  <div class="wrap">
+    <p class="eyebrow">Habit 3 · Timing</p>
+    <h2>Statement balance vs. current balance</h2>
+    <p class="section-lead">This trips up almost everyone. Your card has two balances, and only one of them usually gets sent to the credit bureaus.</p>
+
+    <div class="cards-2">
+      <article class="card">
+        <h3>Current balance</h3>
+        <p>Everything you owe right now, including what you bought this morning. It changes every time you swipe or pay.</p>
+      </article>
+      <article class="card card-accent">
+        <h3>Statement balance</h3>
+        <p>A snapshot taken on your <strong>statement closing date</strong>. <a href="https://www.myfico.com/credit-education-static/doc/education/Understanding_FICO_Scores_5181BK.pdf">FICO says</a> your total balance on your last statement is generally what shows up on your credit report. Pay this amount in full by the due date and you <a href="https://www.consumerfinance.gov/ask-cfpb/what-is-a-grace-period-for-a-credit-card-en-47/">avoid interest on purchases</a>.</p>
+      </article>
+    </div>
+
+    <div class="card timeline-card">
+      <div class="timeline-controls">
+        <div>
+          <label for="tlClose">Statement closes on day</label>
+          <input id="tlClose" type="range" min="1" max="28" value="15">
+          <span class="pill" id="tlCloseOut">15th</span>
+        </div>
+        <div>
+          <label for="tlSpend">You spend this cycle</label>
+          <input id="tlSpend" type="range" min="50" max="900" step="10" value="400">
+          <span class="pill" id="tlSpendOut">$400</span>
+        </div>
+        <div class="seg" role="radiogroup" aria-label="When you pay">
+          <button type="button" class="seg-btn active" data-pay="due" role="radio" aria-checked="true">Pay on due date</button>
+          <button type="button" class="seg-btn" data-pay="early" role="radio" aria-checked="false">Pay before statement closes</button>
+        </div>
+      </div>
+      <div id="timeline" class="timeline" aria-live="polite"></div>
+      <p class="tl-result" id="tlResult"></p>
+    </div>
+
+    <div class="callout">
+      <strong>The pro move:</strong> if you ever have a bigger month, make a payment a few days <strong>before</strong> the closing date. The statement (and your credit report) then shows a small balance, and you pay off the rest by the due date. Same money, better snapshot. Just let a small balance post, rather than zero on every card, since a reported balance shows the card is in use.
+    </div>
+  </div>
+</section>
+
+<!-- INTRO APR -->
+<section id="intro-apr" class="section">
+  <div class="wrap">
+    <p class="eyebrow">0% introductory APR</p>
+    <h2>A useful tool, and an easy trap</h2>
+    <p class="section-lead">Many cards offer 0% interest for the first several months. Used with a plan, it's a free short-term loan. Used without one, it quietly lets debt pile up until the regular rate kicks in.</p>
+
+    <div class="cards-2">
+      <article class="card pos">
+        <h3>The upside</h3>
+        <ul class="ticks">
+          <li>A planned, necessary purchase (laptop for school, car repair) can be paid off over a few months with no interest.</li>
+          <li>Under federal rules, an intro rate <a href="https://www.consumerfinance.gov/ask-cfpb/how-long-can-i-keep-a-low-rate-on-a-balance-transfer-or-other-introductory-rate-en-15/">has to last at least six months</a> unless you're more than 60 days late.</li>
+          <li>With a true 0% offer, any leftover balance <a href="https://www.consumerfinance.gov/archive/blog/how-understand-special-promotional-financing-offers-credit-cards/">only starts building interest from the day the promo ends</a>.</li>
+        </ul>
+      </article>
+      <article class="card neg">
+        <h3>The downside</h3>
+        <ul class="ticks">
+          <li>0% interest does not mean 0% utilization. A big balance still counts against your score every month it's reported.</li>
+          <li>A missed payment <a href="https://www.capitalone.com/learn-grow/money-management/what-does-0-apr-mean/">can end the promo early</a> and trigger a higher penalty APR, depending on your card agreement.</li>
+          <li><strong>Watch for "no interest <u>if</u> paid in full."</strong> That's deferred interest, common on store cards. If any balance remains at the deadline, <a href="https://www.consumerfinance.gov/archive/blog/how-understand-special-promotional-financing-offers-credit-cards/">interest going back to the purchase date</a> gets added.</li>
+        </ul>
+      </article>
+    </div>
+    <div class="callout">
+      <strong>A simple 0% plan:</strong> divide the purchase by the number of promo months minus one, and pay at least that every month. A $900 purchase on a 10-month promo = $100 a month, finished a month early. The simulator below lets you try it.
+    </div>
+  </div>
+</section>
+
+<!-- MYTHS -->
+<section id="myths" class="section alt">
+  <div class="wrap">
+    <p class="eyebrow">Myth busting</p>
+    <h2>Things people will tell you that aren't true</h2>
+
+    <div class="myth-feature card">
+      <div class="myth-tag">The big one</div>
+      <h3>"Carry a small balance to build credit."</h3>
+      <p class="myth-false">False.</p>
+      <p><a href="https://www.myfico.com/credit-education/blog/carry-credit-card-balance-myth">myFICO says plainly</a> that not paying your statement balance in full will likely cost you interest, and it doesn't help your FICO scores. The <a href="https://www.consumerfinance.gov/archive/blog/credit-score-myths-might-be-holding-you-back-improving-your-credit/">CFPB agrees</a>: paying in full every month is the best way to improve or keep a good score. FICO's own <a href="https://www.cnbc.com/2024/08/16/fico-expert-shares-top-credit-score-myth.html">senior director of analytics and scores told CNBC</a> that carrying balances and paying interest "does not help your credit score."</p>
+      <div class="myth-why">
+        <div>
+          <h4>Where the myth comes from</h4>
+          <p>People mix up <strong>using</strong> a card with <strong>owing</strong> on it. Your score rewards a card that's used and paid. A balance that's reported on your statement and then paid in full is all the "activity" you need. <a href="https://www.myfico.com/credit-education/blog/carry-credit-card-balance-myth">myFICO notes</a> that the balance on your report often isn't your current balance, which adds to the confusion.</p>
+        </div>
+        <div>
+          <h4>What carrying a balance really does</h4>
+          <p>It raises your reported utilization, which can lower your score. It costs interest. And once you carry a balance, <a href="https://www.consumerfinance.gov/ask-cfpb/what-is-a-grace-period-for-a-credit-card-en-47/">you lose your grace period</a>, so new purchases start building interest from the day you make them.</p>
+        </div>
+      </div>
+      <a class="btn btn-ghost" href="#simulator" data-preset="myth">See it in the simulator</a>
+    </div>
+
+    <div class="myth-grid">
+      <article class="card myth">
+        <h3>"Checking my own credit hurts my score."</h3>
+        <p class="myth-false">False.</p>
+        <p>Pulling your own free reports <a href="https://www.consumerfinance.gov/archive/blog/credit-score-myths-might-be-holding-you-back-improving-your-credit/">won't affect your score</a>. Check them at AnnualCreditReport.com to catch errors.</p>
+      </article>
+      <article class="card myth">
+        <h3>"I only have one credit score."</h3>
+        <p class="myth-false">False.</p>
+        <p>You have <a href="https://www.consumerfinance.gov/archive/blog/credit-score-myths-might-be-holding-you-back-improving-your-credit/">many scores</a> from different bureaus and models, so small differences between apps are normal.</p>
+      </article>
+      <article class="card myth">
+        <h3>"Paying the minimum is good enough."</h3>
+        <p class="myth-half">Half true.</p>
+        <p>The minimum keeps your payment history clean. But the rest of the balance gets charged interest and stays on your report as utilization.</p>
+      </article>
+      <article class="card myth">
+        <h3>"Closing a card I don't use helps my score."</h3>
+        <p class="myth-false">Usually false.</p>
+        <p>Closing a card shrinks your total available credit, which <a href="https://www.consumerfinance.gov/archive/blog/credit-score-myths-might-be-holding-you-back-improving-your-credit/">can raise your utilization</a> and lower your score.</p>
+      </article>
+      <article class="card myth">
+        <h3>"0% APR means it doesn't count."</h3>
+        <p class="myth-false">False.</p>
+        <p>The interest rate isn't part of your score. The balance is. A $1,500 balance at 0% looks the same to FICO as $1,500 at 25%.</p>
+      </article>
+      <article class="card myth">
+        <h3>"Paying off the statement erases the balance from my report."</h3>
+        <p class="myth-half">Not right away.</p>
+        <p>Issuers usually report around the closing date. <a href="https://www.moneycrashers.com/credit-card-balance-myth/">Paying afterward doesn't erase it</a> until the next report. That's why pay-before-closing works.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- SIMULATOR -->
+<section id="simulator" class="section sim-section">
+  <div class="wrap">
+    <p class="eyebrow">Interactive simulator</p>
+    <h2>Your first 12 months, played out</h2>
+    <p class="section-lead">Pick a starting scenario, then change anything: your limit, spending, closing date, 0% intro offer, and what you do each month. The dashed line always shows the same spending paid in full on time, so you can see exactly what each choice costs.</p>
+
+    <div class="presets" role="group" aria-label="Scenario presets">
+      <button type="button" class="preset active" data-preset="steady">Steady builder</button>
+      <button type="button" class="preset" data-preset="myth">The balance-carrying myth</button>
+      <button type="button" class="preset" data-preset="introSmart">0% intro, done right</button>
+      <button type="button" class="preset" data-preset="introTrap">0% intro trap</button>
+      <button type="button" class="preset" data-preset="slip">One late payment</button>
+      <button type="button" class="preset" data-preset="maxed">High spending, paid in full</button>
+    </div>
+    <p class="preset-desc" id="presetDesc"></p>
+
+    <div class="sim-grid">
+      <aside class="sim-controls card">
+        <h3>Your card</h3>
+        <div class="field">
+          <label for="sLimit">Credit limit</label>
+          <div class="money-input"><span>$</span><input id="sLimit" type="number" min="200" max="20000" step="100" value="1000"></div>
+        </div>
+        <div class="field">
+          <label for="sSpend">Everyday spending per month</label>
+          <div class="money-input"><span>$</span><input id="sSpend" type="number" min="0" max="20000" step="10" value="80"></div>
+        </div>
+        <div class="field">
+          <label for="sClose">Statement closing day <span class="pill" id="sCloseOut">15th</span></label>
+          <input id="sClose" type="range" min="1" max="28" value="15">
+          <p class="hint" id="sDueHint">Payment due around the 10th of the next month.</p>
+        </div>
+        <div class="field">
+          <label for="sApr">Regular APR <span class="pill" id="sAprOut">24.99%</span></label>
+          <input id="sApr" type="range" min="10" max="34.99" step="0.5" value="24.99">
+        </div>
+
+        <h3 class="mt">0% intro offer</h3>
+        <div class="field">
+          <label for="sIntro">Intro months at 0% <span class="pill" id="sIntroOut">None</span></label>
+          <input id="sIntro" type="range" min="0" max="15" step="1" value="0">
+        </div>
+        <div class="field">
+          <span class="label">Type of offer</span>
+          <div class="seg small" role="radiogroup" aria-label="Type of intro offer">
+            <button type="button" class="seg-btn active" data-intro="true0" role="radio" aria-checked="true">True 0% APR</button>
+            <button type="button" class="seg-btn" data-intro="deferred" role="radio" aria-checked="false">Deferred interest</button>
+          </div>
+        </div>
+
+        <h3 class="mt">One big purchase</h3>
+        <div class="field two">
+          <div>
+            <label for="sBig">Amount</label>
+            <div class="money-input"><span>$</span><input id="sBig" type="number" min="0" max="20000" step="50" value="0"></div>
+          </div>
+          <div>
+            <label for="sBigMonth">In month</label>
+            <select id="sBigMonth"></select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="sBigDay">On day of month <span class="pill" id="sBigDayOut">10th</span></label>
+          <input id="sBigDay" type="range" min="1" max="28" value="10">
+          <p class="hint" id="sBigHint"></p>
+        </div>
+        <div class="field">
+          <label for="sFixed">"Set amount" payment</label>
+          <div class="money-input"><span>$</span><input id="sFixed" type="number" min="0" max="20000" step="10" value="150"></div>
+          <p class="hint">Used in any month set to "Pay a set amount."</p>
+        </div>
+      </aside>
+
+      <div class="sim-output">
+        <div class="kpis">
+          <div class="kpi"><span class="kpi-label">Est. score, month 12</span><span class="kpi-val" id="kScore">—</span><span class="kpi-sub" id="kScoreSub"></span></div>
+          <div class="kpi"><span class="kpi-label">Interest + fees paid</span><span class="kpi-val" id="kCost">$0</span><span class="kpi-sub" id="kCostSub"></span></div>
+          <div class="kpi"><span class="kpi-label">Debt left after 12 months</span><span class="kpi-val" id="kDebt">$0</span><span class="kpi-sub" id="kDebtSub"></span></div>
+          <div class="kpi"><span class="kpi-label">Late marks on report</span><span class="kpi-val" id="kLate">0</span><span class="kpi-sub" id="kLateSub"></span></div>
+        </div>
+
+        <div class="card chart-card">
+          <div class="chart-head">
+            <h3>Estimated FICO-style score</h3>
+            <div class="legend"><span><i class="lg lg-you"></i>Your plan</span><span><i class="lg lg-ideal"></i>Same spending, paid in full</span></div>
+          </div>
+          <div class="chart-box"><canvas id="scoreChart" aria-label="Estimated score by month"></canvas></div>
+          <p class="hint">Months 1–5 show no score: FICO generally needs six months of history first. The record still builds.</p>
+        </div>
+
+        <div class="card chart-card">
+          <div class="chart-head">
+            <h3>Reported utilization and money owed</h3>
+            <div class="legend"><span><i class="lg lg-util"></i>Utilization on statement</span><span><i class="lg lg-debt"></i>Debt carried after payment</span></div>
+          </div>
+          <div class="chart-box"><canvas id="moneyChart" aria-label="Utilization and debt by month"></canvas></div>
+        </div>
+
+        <div class="insights card" id="insights" aria-live="polite"></div>
+      </div>
+    </div>
+
+    <div class="card table-card">
+      <div class="chart-head">
+        <h3>Month by month — change what you do in any month</h3>
+      </div>
+      <p class="swipe-hint">Swipe sideways to see every column.</p>
+      <div class="table-scroll">
+        <table class="sim-table">
+          <thead>
+            <tr>
+              <th>Month</th>
+              <th>What you do</th>
+              <th class="num">Statement balance</th>
+              <th class="num">Utilization</th>
+              <th class="num">You paid</th>
+              <th class="num">Interest &amp; fees</th>
+              <th class="num">Still owed</th>
+              <th class="num">Est. score</th>
+              <th>What happened</th>
+            </tr>
+          </thead>
+          <tbody id="simBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <details class="card method">
+      <summary>How this simulator estimates scores</summary>
+      <p>FICO's exact formula is private, so this is a teaching model, not a real score. It follows the patterns FICO and the CFPB describe publicly:</p>
+      <ul class="ticks">
+        <li>No score until month 6, matching <a href="https://www.myfico.com/credit-education/faq/scores/fico-score-requirements">FICO's minimum scoring criteria</a>.</li>
+        <li>A clean record starts around 680 and slowly rises as the account ages. The "new account" effect fades over the year.</li>
+        <li>Utilization is based on the latest statement balance only. Under 10% earns the most points, 10–29% a little less, and 30% and up starts subtracting more as it climbs. A $0 statement scores slightly lower than a small one.</li>
+        <li>A 30-day late payment subtracts a large amount and fades only slowly. Two late months in a row become a 60-day late, which is worse, and also ends any intro APR and triggers a 29.99% penalty APR.</li>
+        <li>Carrying a balance adds no points. It only affects the score through higher utilization, which is the whole point of the myth-busting section.</li>
+        <li>Interest is charged monthly on carried balances. If you carried a balance last month, new purchases also build interest (no grace period). Late fees are modeled at $30. Minimum payment is the greater of $25 or 1% of the balance plus interest and fees.</li>
+        <li>If spending would push you over your limit, the extra purchases are declined, just like a real card.</li>
+      </ul>
+      <p>Real scores vary by bureau, scoring version, and everything else on your report. Use this to understand direction and size, not to predict an exact number.</p>
+    </details>
+  </div>
+</section>
+
+<!-- ROADMAP -->
+<section id="roadmap" class="section alt">
+  <div class="wrap">
+    <p class="eyebrow">Your first-year game plan</p>
+    <h2>A checklist you can actually follow</h2>
+    <div class="roadmap">
+      <div class="rm-step"><span class="rm-when">Day 1</span><h3>Set up the safety net</h3><p>Turn on autopay. Note your closing date and due date in your calendar. Write down your limit and what 10% of it is.</p></div>
+      <div class="rm-step"><span class="rm-when">Months 1–3</span><h3>Use it small</h3><p>Put one or two regular bills on the card, like a phone bill or streaming service. Pay the full statement every month.</p></div>
+      <div class="rm-step"><span class="rm-when">Months 4–6</span><h3>Learn the rhythm</h3><p>Compare your statement balance to your current balance. Try one pay-before-closing month and watch the reported balance drop.</p></div>
+      <div class="rm-step"><span class="rm-when">Month 6+</span><h3>Meet your score</h3><p>Your first FICO score can appear. Check it through your card's app and pull your free reports to make sure everything is accurate.</p></div>
+      <div class="rm-step"><span class="rm-when">Months 7–12</span><h3>Stay boring</h3><p>Boring is the goal. On time, low balance, paid in full. Don't open several new cards at once just because offers arrive.</p></div>
+      <div class="rm-step"><span class="rm-when">Year 2</span><h3>Grow carefully</h3><p>After a year of clean history, you might ask for a limit increase. A bigger limit with the same spending lowers utilization. Keep this first card open; it's your oldest account.</p></div>
+    </div>
+
+    <div class="callout big">
+      <strong>The one sentence to remember:</strong> use the card like a debit card you pay back every month, never let a due date slip by, and your score will build itself.
+    </div>
+  </div>
+</section>
+
+<!-- SOURCES -->
+<section id="sources" class="section">
+  <div class="wrap">
+    <h2 class="h-small">Sources</h2>
+    <ul class="sources">
+      <li><a href="https://www.myfico.com/credit-education/whats-in-your-credit-score">myFICO — What's in your credit score</a></li>
+      <li><a href="https://www.myfico.com/credit-education/faq/scores/fico-score-requirements">myFICO — Minimum requirements for a FICO Score</a></li>
+      <li><a href="https://www.myfico.com/credit-education-static/doc/education/Understanding_FICO_Scores_5181BK.pdf">FICO — Understanding FICO Scores (PDF)</a></li>
+      <li><a href="https://www.myfico.com/credit-education/blog/carry-credit-card-balance-myth">myFICO — You don't need to carry credit card balances</a></li>
+      <li><a href="https://www.consumerfinance.gov/archive/blog/credit-score-myths-might-be-holding-you-back-improving-your-credit/">CFPB — Credit score myths</a></li>
+      <li><a href="https://www.consumerfinance.gov/ask-cfpb/what-is-a-grace-period-for-a-credit-card-en-47/">CFPB — What is a grace period?</a></li>
+      <li><a href="https://www.consumerfinance.gov/archive/blog/how-understand-special-promotional-financing-offers-credit-cards/">CFPB — Understanding promotional financing offers</a></li>
+      <li><a href="https://www.consumerfinance.gov/ask-cfpb/how-long-can-i-keep-a-low-rate-on-a-balance-transfer-or-other-introductory-rate-en-15/">CFPB — How long an intro rate must last</a></li>
+      <li><a href="https://www.vantagescore.com/did-you-know-the-optimal-credit-card-utilization-percentage-is/">VantageScore — The optimal utilization percentage</a></li>
+      <li><a href="https://www.experian.com/blogs/ask-experian/can-one-30-day-late-payment-hurt-your-credit-score/">Experian — Can one 30-day late payment hurt your credit?</a></li>
+      <li><a href="https://www.capitalone.com/learn-grow/money-management/what-does-0-apr-mean/">Capital One — What does 0% APR mean?</a></li>
+      <li><a href="https://www.cnbc.com/2024/08/16/fico-expert-shares-top-credit-score-myth.html">CNBC — FICO expert on the No. 1 credit score myth</a></li>
+    </ul>
+    <p class="note">This guide is for education only and isn't financial advice. The simulator gives estimates, not real FICO scores.</p>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <p>First Card Blueprint · Build credit, not debt.</p>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
