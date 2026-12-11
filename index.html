@@ -317,6 +317,19 @@
           <button type="button" class="link-btn" id="resetDefaults">Reset to defaults</button>
         </div>
         <p class="save-status" id="saveStatus" aria-live="polite">Your limit, spending, APR, and intro months are remembered on this browser.</p>
+        <details class="share-settings" id="shareSettings">
+          <summary>Save or load my numbers</summary>
+          <p class="share-help">Your numbers fit in one short code: limit, spending, APR, intro months. Keep it, or bookmark the link, and paste it back here any time.</p>
+          <div class="share-field" id="linkRow">
+            <label for="settingsLink">Your settings link</label>
+            <div class="copy-row"><input id="settingsLink" type="text" readonly><button type="button" class="mini-btn" id="copyLink">Copy</button></div>
+          </div>
+          <div class="share-field">
+            <label for="settingsCode">Your settings code</label>
+            <div class="copy-row"><input id="settingsCode" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="1000-80-24.99-0"><button type="button" class="mini-btn" id="copyCode">Copy</button><button type="button" class="mini-btn primary" id="loadCode">Load</button></div>
+          </div>
+          <p class="save-status" id="codeMsg" aria-live="polite"></p>
+        </details>
         <div class="field">
           <label for="sLimit">Credit limit</label>
           <div class="money-input"><span>$</span><input id="sLimit" type="number" min="200" max="20000" step="100" value="1000"></div>
@@ -492,6 +505,7 @@
   </div>
 </footer>
 
+<!--STORAGE_ADAPTER-->
 <script src="app.js"></script>
 </body>
 </html>

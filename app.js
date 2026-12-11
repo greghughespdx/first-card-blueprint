@@ -17,35 +17,106 @@
   const STICKY = ['limit', 'spend', 'apr', 'intro'];
   const DEFAULTS = { limit: 1000, spend: 80, apr: 24.99, intro: 0 };
   const LIMITS = { limit: [200, 20000], spend: [0, 20000], apr: [10, 34.99], intro: [0, 15] };
-  const store = (() => {
-    try {
-      const t = '__fcb_test__';
-      window.localStorage.setItem(t, '1');
-      window.localStorage.removeItem(t);
-      return window.localStorage;
-    } catch (e) { return null; }
-  })();
-  const persistAvailable = !!store;
-  function loadSaved() {
+  // Browser memory is provided by storage-local.js on the hosted (Vercel) build only.
+  // The preview build has no adapter, so values live in memory plus the settings code/link.
+  const adapter = (window.FCBStore && window.FCBStore.available) ? window.FCBStore : null;
+  const persistAvailable = !!adapter;
+  const clampK = (k, v) => Math.min(LIMITS[k][1], Math.max(LIMITS[k][0], v));
+  function sanitize(raw) {
     const out = { ...DEFAULTS };
-    if (!store) return out;
-    try {
-      const raw = JSON.parse(store.getItem(STORE_KEY) || '{}');
-      STICKY.forEach((k) => {
-        const v = Number(raw[k]);
-        if (raw[k] !== undefined && Number.isFinite(v)) out[k] = Math.min(LIMITS[k][1], Math.max(LIMITS[k][0], v));
-      });
-    } catch (e) { /* ignore corrupt data */ }
+    if (!raw || typeof raw !== 'object') return out;
+    STICKY.forEach((k) => {
+      const v = Number(raw[k]);
+      if (raw[k] !== undefined && raw[k] !== null && raw[k] !== '' && Number.isFinite(v)) out[k] = clampK(k, v);
+    });
+    out.intro = Math.round(out.intro);
     return out;
+  }
+  // Settings code format: limit-spend-apr-intro, e.g. 1000-80-24.99-0
+  function encodeCode(o) {
+    return [Math.round(o.limit), Math.round(o.spend), Number(o.apr.toFixed(2)), Math.round(o.intro)].join('-');
+  }
+  function decodeCode(str) {
+    if (!str) return null;
+    const parts = String(str).trim().replace(/[$%,\s]/g, '').split(/[-_/]/).filter(Boolean);
+    if (parts.length !== 4 || parts.some((x) => !Number.isFinite(Number(x)))) return null;
+    return sanitize({ limit: parts[0], spend: parts[1], apr: parts[2], intro: parts[3] });
+  }
+  let loadedFrom = null; // 'link' | 'storage' | null
+  function loadSaved() {
+    let fromUrl = null;
+    try { fromUrl = decodeCode(new URLSearchParams(window.location.search).get('card')); } catch (e) { /* ignore */ }
+    if (fromUrl) { loadedFrom = 'link'; return fromUrl; }
+    if (adapter) {
+      try {
+        const raw = adapter.read();
+        if (raw) { loadedFrom = 'storage'; return sanitize(raw); }
+      } catch (e) { /* ignore corrupt data */ }
+    }
+    return { ...DEFAULTS };
   }
   let saved = loadSaved();
   const hasSaved = () => STICKY.some((k) => saved[k] !== DEFAULTS[k]);
   function persist() {
-    if (!store) return;
+    updateShareBox();
+    if (!adapter) return;
     try {
-      if (hasSaved()) store.setItem(STORE_KEY, JSON.stringify(saved));
-      else store.removeItem(STORE_KEY);
+      if (hasSaved()) adapter.write(saved);
+      else adapter.clear();
     } catch (e) { /* quota or blocked */ }
+  }
+  if (loadedFrom === 'link') persist();
+
+  /* ---------------- Settings code / link ---------------- */
+  let isTopLevel = true;
+  try { isTopLevel = window.top === window.self; } catch (e) { isTopLevel = false; }
+  function settingsLink() {
+    try {
+      const u = new URL(window.location.href);
+      u.search = '';
+      u.hash = '';
+      u.searchParams.set('card', encodeCode(saved));
+      return u.toString() + '#simulator';
+    } catch (e) { return ''; }
+  }
+  function updateShareBox() {
+    const code = $('settingsCode'), link = $('settingsLink');
+    if (code && document.activeElement !== code) code.value = encodeCode(saved);
+    if (link) link.value = settingsLink();
+  }
+  async function copyText(input) {
+    const val = input.value;
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) { await navigator.clipboard.writeText(val); return true; }
+    } catch (e) { /* fall through */ }
+    try {
+      input.focus(); input.select();
+      return document.execCommand('copy');
+    } catch (e) { return false; }
+  }
+  function initShareBox() {
+    const linkRow = $('linkRow');
+    if (!isTopLevel && linkRow) linkRow.hidden = true;
+    updateShareBox();
+    const msg = (t, ok) => { const m = $('codeMsg'); m.textContent = t; m.className = 'save-status' + (ok ? ' saved' : ''); };
+    $('copyLink').addEventListener('click', async () => {
+      const ok = await copyText($('settingsLink'));
+      msg(ok ? 'Link copied. Bookmark it or save it somewhere handy.' : 'Select the link and copy it by hand.', ok);
+    });
+    $('copyCode').addEventListener('click', async () => {
+      const ok = await copyText($('settingsCode'));
+      msg(ok ? 'Code copied. Paste it here next time to bring your numbers back.' : 'Select the code and copy it by hand.', ok);
+    });
+    $('loadCode').addEventListener('click', () => {
+      const parsed = decodeCode($('settingsCode').value);
+      if (!parsed) { msg("That code doesn't look right. It should be four numbers like 1000-80-24.99-0 (limit, spending, APR, intro months).", false); return; }
+      saved = parsed;
+      persist();
+      applyPreset('mine');
+      $('settingsCode').value = encodeCode(saved);
+      msg('Loaded your numbers from the code.', true);
+      updateSaveStatus(true);
+    });
   }
 
   /* ---------------- Utilization mini tool ---------------- */
@@ -344,7 +415,8 @@
       const v = Number(el.value);
       cfg[k] = isNaN(v) ? 0 : v;
       if (STICKY.includes(k) && el.value !== '' && Number.isFinite(v)) {
-        saved[k] = Math.min(LIMITS[k][1], Math.max(LIMITS[k][0], v));
+        saved[k] = clampK(k, v);
+        if (k === 'intro') saved.intro = Math.round(saved.intro);
         persist();
         updateSaveStatus(true);
       }
@@ -380,18 +452,27 @@
 
   function updateSaveStatus(justSaved, msg) {
     const el = $('saveStatus');
+    const summary = `${money(saved.limit)} limit, ${money(saved.spend)}/month, ${saved.apr.toFixed(2)}% APR, ${saved.intro ? saved.intro + '-month' : 'no'} 0% intro`;
+    if (msg) { el.className = 'save-status'; el.textContent = msg; return; }
     if (!persistAvailable) {
-      el.className = 'save-status';
-      el.textContent = "This browser is blocking saved settings here, so your numbers will reset when you leave. They'll be remembered on the published site or in a normal browser tab.";
+      if (loadedFrom === 'link' && !justSaved) {
+        el.className = 'save-status saved';
+        el.textContent = `Loaded your numbers from your settings link: ${summary}.`;
+      } else {
+        el.className = 'save-status';
+        el.textContent = "This page can't remember your numbers by itself here. Open \"Save or load my numbers\" below to keep a code that brings them back.";
+      }
       return;
     }
-    if (msg) { el.className = 'save-status'; el.textContent = msg; return; }
     if (justSaved) {
       el.className = 'save-status saved';
-      el.textContent = `Saved on this browser: ${money(saved.limit)} limit, ${money(saved.spend)}/month, ${saved.apr.toFixed(2)}% APR, ${saved.intro ? saved.intro + '-month' : 'no'} 0% intro.`;
+      el.textContent = `Saved on this browser: ${summary}.`;
+    } else if (loadedFrom === 'link') {
+      el.className = 'save-status saved';
+      el.textContent = `Loaded your numbers from your settings link and saved them on this browser: ${summary}.`;
     } else if (hasSaved()) {
       el.className = 'save-status saved';
-      el.textContent = `Welcome back. Loaded your saved numbers: ${money(saved.limit)} limit, ${money(saved.spend)}/month, ${saved.apr.toFixed(2)}% APR, ${saved.intro ? saved.intro + '-month' : 'no'} 0% intro.`;
+      el.textContent = `Welcome back. Loaded your saved numbers: ${summary}.`;
     } else {
       el.className = 'save-status';
       el.textContent = 'Your limit, spending, APR, and intro months are remembered on this browser.';
@@ -402,7 +483,9 @@
     const p = key === 'mine'
       ? { desc: hasSaved()
           ? 'Your saved card numbers, paid in full every month. Change anything below to see what happens.'
-          : 'Your card, paid in full every month. Change your limit, spending, APR, or intro months and this browser will remember them next time.',
+          : (persistAvailable
+            ? 'Your card, paid in full every month. Change your limit, spending, APR, or intro months and this browser will remember them next time.'
+            : 'Your card, paid in full every month. Change your limit, spending, APR, or intro months, then save your code to bring them back next time.'),
           cfg: { ...PRESETS.steady.cfg, ...saved }, b: Array(12).fill('full') }
       : PRESETS[key];
     if (!p) return;
@@ -584,6 +667,7 @@
   initUtil();
   initTimeline();
   buildStatic();
+  initShareBox();
   const start = () => { applyPreset('mine'); updateSaveStatus(false); };
   if (window.Chart) start();
   else window.addEventListener('load', start);
