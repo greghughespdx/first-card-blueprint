@@ -2,11 +2,11 @@
 
 A plain-language credit-building guide for first-time cardholders. 
 
-Young people get excited about their brand-new first credit card, but don't fully understand how it actually works. There are a number of common myths and misunderstandings, so I built this to help explain and to allow the user to actually run the numbers in a simulator. It covers payment history, the 30% and 10% utilization thresholds, statement balance vs. current balance timing, 0% intro APR offers, and the myth that carrying a balance helps your score. It also includes a 12-month FICO score simulator. 
+Young people get excited about their brand-new first credit card, but often don't fully understand how it actually works. There are a number of common myths and misunderstandings, so I built this guide to help explain and to allow the user to actually run the numbers in a teaching simulator. It covers payment history, the 30% and 10% utilization thresholds, statement balance vs. current balance timing, 0% intro APR offers, and the myth that carrying a balance helps your score. It also includes a 12-month FICO score simulator. 
 
-Important: Exactly how FICO scores are calculated isn't public information - this calculator is based on what the CFPB and FICO have published publicly. 
+**Important:** Exactly how FICO scores are calculated isn't public information. This calculator is based on information that the CFPB and FICO have published publicly. 
 
-Live: https://first-card-blueprint.vercel.app
+**Link:** https://first-card-blueprint.vercel.app
 
 ## Layout
 
